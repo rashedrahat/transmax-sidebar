@@ -1,0 +1,93 @@
+.widget {
+  padding: 20px 20px 24px;
+}
+
+.main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.city {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+
+.temp {
+  font-size: 52px;
+  font-weight: 300;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+}
+
+.datetime {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
+}
+
+.rightCol {
+  padding-top: 4px;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  margin: 16px 0;
+}
+
+@keyframes statFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: statFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.statRow:nth-child(1) { animation-delay: 0.15s; }
+.statRow:nth-child(2) { animation-delay: 0.22s; }
+.statRow:nth-child(3) { animation-delay: 0.29s; }
+.statRow:nth-child(4) { animation-delay: 0.36s; }
+
+.statLabel {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.statValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

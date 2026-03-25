@@ -1,46 +1,60 @@
-# Getting Started with Create React App
+# Transmax Sidebar — Practical Exercise
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A situational awareness dashboard sidebar built with React and TypeScript.
 
-## Available Scripts
+## Getting started
 
-In the project directory, you can run:
+```bash
+npm install
+npm start
+```
 
-### `npm start`
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Running tests
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm test
+```
 
-### `npm test`
+## Project structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+src/
+├── api/                    # Mock API (getRampAlgorithms)
+├── components/
+│   ├── DelayedRoutes/      # Collapsible route list
+│   ├── RampChart/          # Live donut chart + DonutChart SVG
+│   ├── SectionCard/        # Shared collapsible card wrapper
+│   ├── Sidebar/            # Root layout, composes the three sections
+│   └── WeatherWidget/      # Static weather display
+├── constants/              # algorithms, routes, weather — data separate from UI
+├── types/                  # Shared TypeScript interfaces
+└── utils/                  # Pure functions (computeSlices)
+```
 
-### `npm run build`
+## The three sections
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Weather Widget** — current conditions for Melbourne with animated stats on load.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**Delayed Routes** — hardcoded list of delayed routes, collapsible. Each item shows route name, distance, sub-routes, and delay in minutes.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Ramp Chart** — live donut chart that polls a mock API every 500ms and animates segment transitions smoothly via CSS.
 
-### `npm run eject`
+## Key decisions
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+**No UI component library** — all styling is hand-written CSS Modules to keep the bundle lean and demonstrate CSS ability directly.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Custom SVG donut chart** — built from scratch using `stroke-dasharray` / `stroke-dashoffset` with CSS transitions for smooth 500ms updates, rather than pulling in a charting library.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+**Absolute imports** — `tsconfig.json` sets `baseUrl: "src"` so imports read as `components/Foo` rather than `../../components/Foo`.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+**`SectionCard` component** — shared card/header/chevron/collapse wrapper used by both Delayed Routes and Ramp Chart to avoid duplicating structure.
 
-## Learn More
+## Accessibility
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Collapse/expand is built on a `<button>` with `aria-expanded` and `aria-controls` pointing to the collapsible body, which carries `aria-hidden` when closed. The donut chart SVG has `role="img"` and a descriptive `aria-label` so screen readers announce it meaningfully rather than reading out raw SVG markup.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Testing
+
+Two test suites covering different layers. `DelayedRoutes.test.tsx` tests UI behaviour — that all routes render correctly, dot colours match the data, and the collapse/expand toggle works. `rampUtils.test.ts` tests the core business logic directly — that `computeSlices` counts algorithms accurately, always returns a slice for every algorithm even at zero, and silently ignores unknown algorithms. Separating these means UI tests stay fast and logic tests don't depend on the DOM.

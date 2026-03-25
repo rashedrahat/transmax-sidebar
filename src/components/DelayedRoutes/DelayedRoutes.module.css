@@ -1,0 +1,119 @@
+@keyframes itemSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.list {
+  overflow: hidden;
+}
+
+.item {
+  padding: 10px 16px;
+  animation: itemSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-play-state: paused;
+}
+
+[data-state="open"] .item {
+  animation-play-state: running;
+}
+
+.itemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.itemLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.routeName {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.distance {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-muted);
+  white-space: nowrap;
+  padding-left: 8px;
+  flex-shrink: 0;
+}
+
+.itemBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.subRouteGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  flex-shrink: 0;
+}
+
+.subRoutes {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.subRoute {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.delay {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.delayNumber {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.delayUnit {
+  font-size: 11px;
+  font-weight: 400;
+  color: #ffffff;
+  align-self: flex-end;
+  padding-bottom: 3px;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 0 16px;
+}
